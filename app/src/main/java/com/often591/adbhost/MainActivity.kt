@@ -127,6 +127,24 @@ class MainActivity : Activity() {
         root.addView(cmdInput)
         root.addView(button("执行指令") { runShell() })
 
+        root.addView(header("常用指令（点一下就执行）"))
+        val presets = listOf(
+            "列出已安装的第三方应用" to "pm list packages -3",
+            "安卓版本" to "getprop ro.build.version.release",
+            "手机型号" to "getprop ro.product.model",
+            "电池状态" to "dumpsys battery",
+            "屏幕分辨率" to "wm size",
+            "内存使用" to "cat /proc/meminfo | head -5",
+            "打开无线调试" to "settings put global adb_wifi_enabled 1",
+            "重启手机" to "reboot"
+        )
+        for ((label, cmd) in presets) {
+            root.addView(button(label) {
+                cmdInput.setText(cmd)
+                runShell()
+            })
+        }
+
         logView = TextView(this).apply {
             textSize = 13f
             setTextIsSelectable(true)

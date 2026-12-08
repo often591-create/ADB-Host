@@ -11,8 +11,8 @@ android {
         applicationId = "com.often591.adbhost"
         minSdk = 24
         targetSdk = 34
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
 
     // 固定签名：密钥 adbhost.jks 直接放在仓库（作者同意公开）
