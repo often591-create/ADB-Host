@@ -17,7 +17,9 @@ class AdbConnection(
     private val outEp: UsbEndpoint,
     private val key: AdbKey,
     private val log: (String) -> Unit
-) {
+) : AdbSession {
+    override val label = "USB"
+
     class Packet(val cmd: Int, val arg0: Int, val arg1: Int, val data: ByteArray)
 
     private var nextLocalId = 1
@@ -211,12 +213,15 @@ class AdbConnection(
         return String(out.toByteArray(), Charsets.UTF_8)
     }
 
-    fun shell(command: String): String = exec("shell:$command")
+    override fun shell(command: String): String = exec("shell:$command")
 
-    fun installApk(input: InputStream, size: Long, onProgress: (Long) -> Unit): String =
+    /** 让对方手机的 adbd 改听网络端口（之后对方可连 localhost 自己控制自己，重启失效）。 */
+    fun tcpip(port: Int): String = exec("tcpip:$port")
+
+    override fun installApk(input: InputStream, size: Long, onProgress: (Long) -> Unit): String =
         exec("exec:cmd package install -S $size", input, onProgress)
 
-    fun close() {
+    override fun close() {
         try {
             conn.releaseInterface(usbIf)
         } catch (_: Exception) {
