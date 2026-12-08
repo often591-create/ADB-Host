@@ -11,8 +11,24 @@ android {
         applicationId = "com.often591.adbhost"
         minSdk = 24
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
+    }
+
+    // 固定签名：密钥由 GitHub Secrets（SIGNING_KEY）在打包时还原成 adbhost.jks，不放在仓库里
+    val ks = file("adbhost.jks")
+    if (ks.exists()) {
+        signingConfigs {
+            create("fixed") {
+                storeFile = ks
+                storePassword = "adbhost123"
+                keyAlias = "adbhost"
+                keyPassword = "adbhost123"
+            }
+        }
+        buildTypes {
+            getByName("debug") { signingConfig = signingConfigs.getByName("fixed") }
+        }
     }
 
     compileOptions {
