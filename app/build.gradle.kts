@@ -15,7 +15,7 @@ android {
         versionName = "1.2"
     }
 
-    // 固定签名：密钥由 GitHub Secrets（SIGNING_KEY）在打包时还原成 adbhost.jks，不放在仓库里
+    // 固定签名：密钥 adbhost.jks 直接放在仓库（作者同意公开）
     val ks = file("adbhost.jks")
     if (ks.exists()) {
         signingConfigs {

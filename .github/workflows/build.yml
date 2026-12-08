@@ -23,16 +23,6 @@ jobs:
         with:
           gradle-version: 8.9
 
-      - name: Restore signing key
-        env:
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-        run: |
-          if [ -z "$SIGNING_KEY" ]; then
-            echo "::error::还没设定 SIGNING_KEY，停止打包以免签名不一致"
-            exit 1
-          fi
-          echo "$SIGNING_KEY" | base64 -d > app/adbhost.jks
-
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
         shell: bash
